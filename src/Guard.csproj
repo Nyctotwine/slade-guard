@@ -1,0 +1,53 @@
+﻿<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <OutputPath>bin\</OutputPath>
+    <AssemblyName>SladeGuard</AssemblyName>
+    <RootNamespace>Guard</RootNamespace>
+    <AssemblyTitle>Slade Guard</AssemblyTitle>
+    <Product>Slade Guard</Product>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <DefineConstants>TRACE</DefineConstants>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System"/>
+    <Reference Include="System.Core"/>
+    <Reference Include="System.Xaml"/>
+    <Reference Include="System.Xml"/>
+    <Reference Include="System.Drawing"/>
+    <Reference Include="System.Web.Extensions"/>
+    <Reference Include="Microsoft.CSharp"/>
+    <Reference Include="WindowsBase"/>
+    <Reference Include="PresentationCore"/>
+    <Reference Include="PresentationFramework"/>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App.xaml.cs"/>
+    <Compile Include="AssemblyInfo.cs"/>
+    <Compile Include="Api.cs"/>
+    <Compile Include="Config.cs"/>
+    <Compile Include="Json.cs"/>
+    <Compile Include="MainWindow.xaml.cs"/>
+    <Compile Include="Paths.cs"/>
+    <Compile Include="Player.cs"/>
+    <Compile Include="Theme.cs"/>
+    <Compile Include="Tour.cs"/>
+    <Compile Include="Tabs\Entertainment.xaml.cs"/>
+    <Compile Include="Tabs\Overview.xaml.cs"/>
+    <Compile Include="Tabs\Shutdown.xaml.cs"/>
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml"/>
+    <Page Include="MainWindow.xaml"/>
+    <Page Include="Tabs\Entertainment.xaml"/>
+    <Page Include="Tabs\Overview.xaml"/>
+    <Page Include="Tabs\Shutdown.xaml"/>
+    <Resource Include="..\assets\logo.png">
+      <Link>assets\logo.png</Link>
+    </Resource>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets"/>
+</Project>

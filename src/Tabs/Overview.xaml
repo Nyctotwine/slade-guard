@@ -1,0 +1,137 @@
+﻿<UserControl x:Class="Guard.OverviewTab"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FontSize="12.5">
+  <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+    <StackPanel>
+
+      <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+        <Border x:Name="PillEngine" Style="{StaticResource Pill}" Margin="0,0,8,0">
+          <StackPanel Orientation="Horizontal">
+            <Ellipse x:Name="DotEngine" Width="6" Height="6" Fill="#12A150" VerticalAlignment="Center"/>
+            <TextBlock x:Name="TxtEngine" Text="引擎运行中" FontSize="11.5" Margin="7,0,0,0" Foreground="#344054"/>
+          </StackPanel>
+        </Border>
+
+        <Border x:Name="PillBlock" Style="{StaticResource Pill}" Margin="0,0,8,0">
+          <StackPanel Orientation="Horizontal">
+            <Ellipse x:Name="DotBlock" Width="6" Height="6" Fill="#C4C9D2" VerticalAlignment="Center"/>
+            <TextBlock x:Name="TxtBlock" Text="空闲" FontSize="11.5" Margin="7,0,0,0" Foreground="#667085"/>
+          </StackPanel>
+        </Border>
+        <Border x:Name="PillNight" Style="{StaticResource Pill}">
+          <StackPanel Orientation="Horizontal">
+            <Ellipse x:Name="DotNight" Width="6" Height="6" Fill="#C4C9D2" VerticalAlignment="Center"/>
+            <TextBlock x:Name="TxtNight" Text="夜间窗口未开始" FontSize="11.5" Margin="7,0,0,0" Foreground="#667085"/>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*"/>
+          <ColumnDefinition Width="14"/>
+          <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Style="{StaticResource Card}">
+          <StackPanel>
+            <TextBlock Text="访问控制" Style="{StaticResource CardTitle}"/>
+            <Border Style="{StaticResource Divider}"/>
+            <Grid Margin="0,0,0,8">
+              <TextBlock Text="当前状态" FontSize="11.5" Foreground="#667085"/>
+              <TextBlock x:Name="LblBlocked" Text="—" FontSize="11.5" HorizontalAlignment="Right"/>
+            </Grid>
+            <Grid Margin="0,0,0,8">
+              <TextBlock Text="已选游戏" FontSize="11.5" Foreground="#667085"/>
+              <TextBlock x:Name="LblGames" Text="—" FontSize="11.5" HorizontalAlignment="Right"/>
+            </Grid>
+            <Grid Margin="0,0,0,8">
+              <TextBlock Text="已选应用" FontSize="11.5" Foreground="#667085"/>
+              <TextBlock x:Name="LblApps" Text="—" FontSize="11.5" HorizontalAlignment="Right"/>
+            </Grid>
+            <Grid Margin="0,0,0,8">
+              <TextBlock Text="今日拦截" FontSize="11.5" Foreground="#667085"/>
+              <TextBlock x:Name="LblKills" Text="—" FontSize="11.5" HorizontalAlignment="Right"/>
+            </Grid>
+            <Grid>
+              <TextBlock Text="下次切换" FontSize="11.5" Foreground="#667085"/>
+              <TextBlock x:Name="LblNext" Text="—" FontSize="11.5" HorizontalAlignment="Right"/>
+            </Grid>
+          </StackPanel>
+        </Border>
+
+        <Border Grid.Column="2" Style="{StaticResource Card}">
+          <StackPanel>
+            <TextBlock Text="自动关机" Style="{StaticResource CardTitle}"/>
+            <Border Style="{StaticResource Divider}"/>
+            <Grid Margin="0,0,0,8">
+              <TextBlock Text="关机窗口" FontSize="11.5" Foreground="#667085"/>
+              <TextBlock x:Name="LblShutWindow" Text="—" FontSize="11.5" HorizontalAlignment="Right"/>
+            </Grid>
+            <Grid Margin="0,0,0,8">
+              <TextBlock Text="下次闹钟" FontSize="11.5" Foreground="#667085"/>
+              <TextBlock x:Name="LblAlarm" Text="—" FontSize="11.5" HorizontalAlignment="Right"/>
+            </Grid>
+            <Grid>
+              <TextBlock Text="铃声任务" FontSize="11.5" Foreground="#667085"/>
+              <TextBlock x:Name="LblAlarmTask" Text="—" FontSize="11.5" HorizontalAlignment="Right"/>
+            </Grid>
+          </StackPanel>
+        </Border>
+      </Grid>
+
+      <Grid Margin="0,14,0,0">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*"/>
+          <ColumnDefinition Width="14"/>
+          <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Style="{StaticResource Card}">
+          <StackPanel>
+            <TextBlock Text="临时放行" Style="{StaticResource CardTitle}"/>
+            <Border Style="{StaticResource Divider}"/>
+            <Grid Margin="0,0,0,12">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="8"/>
+                <ColumnDefinition Width="Auto"/>
+              </Grid.ColumnDefinitions>
+              <TextBox x:Name="TxtMinutes" Grid.Column="0" Style="{StaticResource Input}" Text="30"/>
+              <TextBlock Grid.Column="1" Text="分钟" FontSize="11.5" Foreground="#98A2B3" Margin="8,0,0,0"
+                         VerticalAlignment="Center"/>
+              <Button x:Name="BtnOverride" Grid.Column="3" Style="{StaticResource Primary}" Content="放行"/>
+            </Grid>
+            <Grid>
+              <TextBlock x:Name="LblOverride" Text="当前无放行" FontSize="11.5" Foreground="#98A2B3"
+                         VerticalAlignment="Center"/>
+              <Button x:Name="BtnClearOverride" Style="{StaticResource Ghost}" Content="取消放行" Height="26"
+                      HorizontalAlignment="Right" IsEnabled="False" FontSize="11.5" Padding="10,0"/>
+            </Grid>
+          </StackPanel>
+        </Border>
+
+        <Border Grid.Column="2" Style="{StaticResource Card}">
+          <StackPanel>
+            <TextBlock Text="外观" Style="{StaticResource CardTitle}"/>
+            <Border Style="{StaticResource Divider}"/>
+            <TextBlock x:Name="LblBackground" Text="未设置背景图" FontSize="11.5" Foreground="#98A2B3"
+                       TextTrimming="CharacterEllipsis" Margin="0,0,0,12"/>
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="8"/>
+                <ColumnDefinition Width="*"/>
+              </Grid.ColumnDefinitions>
+              <Button Grid.Column="0" x:Name="BtnPickBackground" Style="{StaticResource Ghost}" Content="选择背景图"/>
+              <Button Grid.Column="2" x:Name="BtnResetTheme" Style="{StaticResource Ghost}" Content="恢复默认主题"/>
+            </Grid>
+          </StackPanel>
+        </Border>
+      </Grid>
+
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

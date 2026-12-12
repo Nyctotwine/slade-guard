@@ -1,0 +1,173 @@
+﻿<UserControl x:Class="Guard.EntertainmentTab"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FontSize="12.5">
+  <ScrollViewer x:Name="TabScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+    <StackPanel>
+
+      <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+        <StackPanel>
+          <Grid>
+            <TextBlock Text="封锁时段" Style="{StaticResource CardTitle}" VerticalAlignment="Center"/>
+            <CheckBox x:Name="SwEnabled" Style="{StaticResource Switch}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+          </Grid>
+          <Border Style="{StaticResource Divider}"/>
+
+          <TextBlock Text="生效日" Style="{StaticResource Label}"/>
+          <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+            <ToggleButton x:Name="Chip0" Style="{StaticResource Chip}" Content="一" Margin="0,0,6,0"/>
+            <ToggleButton x:Name="Chip1" Style="{StaticResource Chip}" Content="二" Margin="0,0,6,0"/>
+            <ToggleButton x:Name="Chip2" Style="{StaticResource Chip}" Content="三" Margin="0,0,6,0"/>
+            <ToggleButton x:Name="Chip3" Style="{StaticResource Chip}" Content="四" Margin="0,0,6,0"/>
+            <ToggleButton x:Name="Chip4" Style="{StaticResource Chip}" Content="五" Margin="0,0,6,0"/>
+            <ToggleButton x:Name="Chip5" Style="{StaticResource Chip}" Content="六" Margin="0,0,6,0"/>
+            <ToggleButton x:Name="Chip6" Style="{StaticResource Chip}" Content="日" Margin="0,0,14,0"/>
+            <Border Background="#F1F3F6" CornerRadius="6" Padding="2" VerticalAlignment="Center">
+              <StackPanel Orientation="Horizontal">
+                <ToggleButton x:Name="ModeDaily" Style="{StaticResource Seg}" Content="每日"/>
+                <ToggleButton x:Name="ModeCont" Style="{StaticResource Seg}" Content="连续"/>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto"/>
+              <ColumnDefinition Width="Auto"/>
+              <ColumnDefinition Width="Auto"/>
+              <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0">
+              <TextBlock Text="开始" Style="{StaticResource Label}"/>
+              <TextBox x:Name="TStart" Style="{StaticResource Input}" Width="76" TextAlignment="Center"/>
+            </StackPanel>
+            <TextBlock Grid.Column="1" Text="→" Foreground="#C4C9D2" Margin="10,22,10,0" VerticalAlignment="Top"/>
+            <StackPanel Grid.Column="2">
+              <TextBlock Text="结束" Style="{StaticResource Label}"/>
+              <TextBox x:Name="TEnd" Style="{StaticResource Input}" Width="76" TextAlignment="Center"/>
+            </StackPanel>
+            <TextBlock x:Name="TimeHint" Grid.Column="3" Style="{StaticResource Hint}" Margin="16,22,0,0" VerticalAlignment="Top"/>
+          </Grid>
+        </StackPanel>
+      </Border>
+
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="1.35*"/>
+          <ColumnDefinition Width="14"/>
+          <ColumnDefinition Width="1*"/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Column="0">
+          <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+          <StackPanel>
+            <Grid>
+              <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="游戏库" Style="{StaticResource CardTitle}"/>
+                <TextBlock x:Name="SelCount" Text="已选 0 个" FontSize="11.5" Foreground="#98A2B3"
+                           Margin="10,0,0,0" VerticalAlignment="Center"/>
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="BtnSelectAll" Style="{StaticResource Ghost}" Content="全选" Margin="0,0,8,0" Padding="10,0"/>
+                <Button x:Name="BtnSelectNone" Style="{StaticResource Ghost}" Content="全不选" Margin="0,0,8,0" Padding="10,0"/>
+                <Button x:Name="BtnAddExe" Style="{StaticResource Ghost}" Content="添加 exe…" Margin="0,0,8,0"/>
+                <Button x:Name="BtnScan" Style="{StaticResource Ghost}" Content="重新扫描"/>
+              </StackPanel>
+            </Grid>
+            <Border Style="{StaticResource Divider}"/>
+            <Grid Margin="0,0,0,10">
+              <TextBox x:Name="SearchBox" Style="{StaticResource Input}" Width="200" HorizontalAlignment="Left"/>
+              <TextBlock x:Name="SearchHint" Text="搜索游戏名" FontSize="11" Foreground="#98A2B3"
+                         Margin="9,7,0,0" IsHitTestVisible="False" HorizontalAlignment="Left"/>
+              <TextBlock Text="点击图标加入封锁，右键可打开所在文件夹" Style="{StaticResource Hint}"
+                         HorizontalAlignment="Right" VerticalAlignment="Center"/>
+            </Grid>
+            <ScrollViewer MaxHeight="286" VerticalScrollBarVisibility="Auto">
+              <WrapPanel x:Name="Tiles"/>
+            </ScrollViewer>
+          </StackPanel>
+          </Border>
+
+          <Border Style="{StaticResource Card}">
+            <StackPanel>
+              <Grid>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                  <TextBlock Text="应用管控" Style="{StaticResource CardTitle}"/>
+                  <TextBlock x:Name="AppCount" Text="已选 0 个" FontSize="11.5" Foreground="#98A2B3"
+                             Margin="10,0,0,0" VerticalAlignment="Center"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                  <Button x:Name="BtnAppAll" Style="{StaticResource Ghost}" Content="全选" Margin="0,0,8,0" Padding="10,0"/>
+                  <Button x:Name="BtnAppNone" Style="{StaticResource Ghost}" Content="全不选" Margin="0,0,8,0" Padding="10,0"/>
+                  <Button x:Name="BtnAddApp" Style="{StaticResource Ghost}" Content="添加 exe…"/>
+                </StackPanel>
+              </Grid>
+              <Border Style="{StaticResource Divider}"/>
+              <TextBlock Text="游戏之外的程序：浏览器、模拟器、播放器、聊天工具、下载器，规则与游戏库完全相同。"
+                         Style="{StaticResource Hint}" TextWrapping="Wrap" Margin="0,0,0,10"/>
+              <Grid Margin="0,0,0,10" HorizontalAlignment="Left">
+                <TextBox x:Name="AppSearch" Style="{StaticResource Input}" Width="200"/>
+                <TextBlock x:Name="AppSearchHint" Text="搜索应用" FontSize="11" Foreground="#98A2B3"
+                           Margin="9,7,0,0" IsHitTestVisible="False" HorizontalAlignment="Left"/>
+              </Grid>
+              <ScrollViewer MaxHeight="200" VerticalScrollBarVisibility="Auto">
+                <Grid>
+                  <WrapPanel x:Name="AppTiles"/>
+                  <TextBlock x:Name="AppEmpty" Text="还没有应用。点右上「添加 exe…」选一个程序。"
+                             Style="{StaticResource Hint}" Margin="2,6,0,0"/>
+                </Grid>
+              </ScrollViewer>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+
+        <StackPanel Grid.Column="2">
+          <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+            <StackPanel>
+              <TextBlock Text="网页域名" Style="{StaticResource CardTitle}"/>
+              <Border Style="{StaticResource Divider}"/>
+              <StackPanel x:Name="DomainList"/>
+              <Grid Margin="0,8,0,0">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*"/>
+                  <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBox x:Name="NewDomain" Grid.Column="0" Style="{StaticResource Input}"/>
+                <Button x:Name="BtnAddDomain" Grid.Column="1" Style="{StaticResource Ghost}" Content="添加"
+                        Margin="8,0,0,0"/>
+              </Grid>
+              <TextBlock Text="hosts 不支持通配符，子域名要逐条列。" Style="{StaticResource Hint}"
+                         TextWrapping="Wrap" Margin="0,8,0,0"/>
+            </StackPanel>
+          </Border>
+
+          <Border Style="{StaticResource Card}">
+            <StackPanel>
+              <TextBlock Text="执行方式" Style="{StaticResource CardTitle}"/>
+              <Border Style="{StaticResource Divider}"/>
+              <Grid Margin="0,0,0,12">
+                <StackPanel Orientation="Horizontal">
+                  <CheckBox x:Name="SwAnti" Style="{StaticResource Switch}"/>
+                  <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+                    <TextBlock Text="阻止启动" FontSize="12" Foreground="#344054"/>
+                    <TextBlock Text="封锁时段内游戏与应用起不来" Style="{StaticResource Hint}" Margin="0,1,0,0"/>
+                  </StackPanel>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                  <CheckBox x:Name="SwLaunch" Style="{StaticResource Switch}"/>
+                  <TextBlock Text="连带启动器" FontSize="12" Foreground="#344054" Margin="10,0,0,0"
+                             VerticalAlignment="Center"/>
+                </StackPanel>
+              </Grid>
+              <TextBlock Text="进程名（兜底，逗号分隔）" Style="{StaticResource Label}"/>
+              <TextBox x:Name="ProcNames" Style="{StaticResource Input}" Margin="0,0,0,10"/>
+              <TextBlock Text="绝不拦截" Style="{StaticResource Label}"/>
+              <TextBox x:Name="Excludes" Style="{StaticResource Input}"/>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </Grid>
+
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 2,
+  "server": { "port": 8765 },
+  "tick": { "seconds": 2 },
+
+  "ui": {
+    "theme": "auto",
+    "background": null,
+    "accent": "#CC5200",
+    "tourDone": false
+  },
+
+  "schedule": {
+    "mode": "daily",
+    "days": ["Monday", "Tuesday", "Wednesday", "Thursday"],
+    "start": "07:00",
+    "end": "23:00"
+  },
+
+  "catalog": {
+    "roots": ["C:\\Games"]
+  },
+
+  "modules": [
+    {
+      "id": "entertainment",
+      "enabled": true,
+      "antiLaunch": true,
+      "killLaunchers": false,
+      "exclude": ["explorer.exe", "steamwebhelper.exe", "wallpaper64.exe", "wallpaper32.exe", "powershell.exe", "pwsh.exe", "slade-guard.exe"],
+      "processNames": [],
+      "launchers": ["steam.exe", "wegame.exe"],
+      "games": [],
+      "apps": [],
+      "web": {
+        "enabled": true,
+        "expandWww": true,
+        "domains": ["bilibili.com", "b23.tv", "hdslb.com", "bilivideo.com"]
+      }
+    },
+    {
+      "id": "shutdown",
+      "enabled": false,
+      "alarm": { "enabled": true, "time": "01:00", "ringSeconds": 120, "sound": "C:\\Windows\\Media\\Alarm01.wav" },
+      "shutdown": { "enabled": true, "start": "01:15", "end": "08:00" }
+    }
+  ],
+
+  "overrideUntil": null
+}

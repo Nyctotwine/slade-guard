@@ -1,0 +1,28 @@
+﻿# build output
+src/bin/
+src/obj/
+*.exe
+*.pdb
+
+# runtime state - never commit these
+config.json
+token.txt
+install.json
+override.txt
+*.log
+*.log.*
+*.pid
+config.json.bak
+_smoke*
+cache/
+
+# user data
+assets/sounds/
+assets/backgrounds/
+
+# packages
+*.zip
+*.7z
+
+# working notes
+_spec/
